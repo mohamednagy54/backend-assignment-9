@@ -8,7 +8,6 @@ const auth = (req, res, next) => {
       return res.status(401).json({ message: 'Token is required' })
     }
 
-    // Remove "Bearer " prefix if present
     const token = authorization.startsWith('Bearer ')
       ? authorization.split(' ')[1]
       : authorization

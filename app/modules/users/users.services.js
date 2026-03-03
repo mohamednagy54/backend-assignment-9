@@ -7,7 +7,7 @@ import User from '../../models/user.model.js'
 const ALGORITHM = 'aes-256-cbc'
 const ENCRYPTION_KEY = Buffer.from(
   process.env.ENCRYPTION_KEY || '01234567890123456789012345678901',
-) // 32 bytes
+)
 const IV_LENGTH = 16
 
 const encryptPhone = (text) => {
@@ -31,7 +31,7 @@ export const signup = async (req, res) => {
     // Hash password (bcrypt)
     const hashedPassword = await bcrypt.hash(password, 10)
 
-    // Encrypt phone (crypto - reversible)
+    // Encrypt phone (crypto)
     const encryptedPhone = encryptPhone(phone)
 
     const user = await User.create({

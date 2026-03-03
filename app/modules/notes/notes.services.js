@@ -4,7 +4,7 @@ import Note from '../../models/note.model.js'
 // Q-B1 (0.5 Grade): Create a Single Note. Get userId from token not body
 export const createNote = async (req, res) => {
   try {
-    const { userId } = req // from auth middleware
+    const { userId } = req 
     const { title, content } = req.body
 
     const note = await Note.create({ title, content, userId })
@@ -20,7 +20,7 @@ export const createNote = async (req, res) => {
 // Q-B2 (0.5 Grade): Update a single Note by its id and return the updated note. Only the owner of the note can make this operation
 export const updateNote = async (req, res) => {
   try {
-    const { userId } = req // from auth middleware
+    const { userId } = req 
     const { noteId } = req.params
 
     if (!mongoose.Types.ObjectId.isValid(noteId)) {
@@ -55,7 +55,7 @@ export const updateNote = async (req, res) => {
 // Q-B3 (0.5 Grade): Replace the entire note document with the new data provided in the request body. Only the owner can make this operation
 export const replaceNote = async (req, res) => {
   try {
-    const { userId } = req // from auth middleware
+    const { userId } = req 
     const { noteId } = req.params
 
     if (!mongoose.Types.ObjectId.isValid(noteId)) {
@@ -93,7 +93,7 @@ export const replaceNote = async (req, res) => {
 // Q-B4 (0.5 Grade): Updates the title of all notes created by a logged-in user. Get the new Title from the body
 export const updateAllNotesTitles = async (req, res) => {
   try {
-    const { userId } = req // from auth middleware
+    const { userId } = req 
     const { title } = req.body
 
     const result = await Note.updateMany({ userId }, { title })
@@ -111,7 +111,7 @@ export const updateAllNotesTitles = async (req, res) => {
 // Q-B5 (0.5 Grade): Delete a single Note by its id and return the deleted note. Only the owner can make this operation
 export const deleteNote = async (req, res) => {
   try {
-    const { userId } = req // from auth middleware
+    const { userId } = req 
     const { noteId } = req.params
 
     if (!mongoose.Types.ObjectId.isValid(noteId)) {
@@ -144,7 +144,7 @@ export const deleteNote = async (req, res) => {
 // Q-B6 (0.5 Grade): Retrieve a paginated list of notes for the logged-in user, sorted by "createdAt" in descending order. Get page and limit from query parameters
 export const paginateAndSortNotes = async (req, res) => {
   try {
-    const { userId } = req // from auth middleware
+    const { userId } = req 
     const { page = 1, limit = 10 } = req.query
 
     const pageNum = parseInt(page)
@@ -178,7 +178,7 @@ export const paginateAndSortNotes = async (req, res) => {
 // Q-B7 (0.5 Grade): Get a note by its id. Only the owner of the note can make this operation
 export const getNoteById = async (req, res) => {
   try {
-    const { userId } = req // from auth middleware
+    const { userId } = req 
     const { id } = req.params
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -206,7 +206,7 @@ export const getNoteById = async (req, res) => {
 // Q-B8 (0.5 Grade): Get a note for logged-in user by its content
 export const getNoteByContent = async (req, res) => {
   try {
-    const { userId } = req // from auth middleware
+    const { userId } = req 
     const { content } = req.query
 
     const note = await Note.findOne({
@@ -245,12 +245,12 @@ export const getNotesWithUser = async (req, res) => {
 // Q-B10 (1 Grade): Using aggregation, retrieves all notes for the logged-in user with user information (name and email) and allow searching notes by the title
 export const aggregateNotesWithUser = async (req, res) => {
   try {
-    const { userId } = req // from auth middleware
+    const { userId } = req 
     const { title } = req.query
 
     const matchStage = { userId: new mongoose.Types.ObjectId(userId) }
 
-    // If title is provided, search by title using regex
+    
     if (title) {
       matchStage.title = { $regex: title, $options: 'i' }
     }
@@ -289,7 +289,7 @@ export const aggregateNotesWithUser = async (req, res) => {
 // Q-B11 (0.5 Grade): Delete all notes for the logged-in user
 export const deleteAllNotes = async (req, res) => {
   try {
-    const { userId } = req // from auth middleware
+    const { userId } = req 
 
     const result = await Note.deleteMany({ userId })
 

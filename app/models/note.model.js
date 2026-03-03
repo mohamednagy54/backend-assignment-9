@@ -9,8 +9,6 @@ const noteSchema = new mongoose.Schema(
       required: true,
       validate: {
         validator: function (value) {
-          // Ensure the title is not entirely uppercase
-          // e.g. "FIRST NOTE" => invalid, "First Note" => valid
           return value !== value.toUpperCase()
         },
         message:
@@ -28,7 +26,7 @@ const noteSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, // createdAt and updatedAt
+    timestamps: true, 
   },
 )
 
